@@ -1,0 +1,16 @@
+# docker-compose.yml
+version: '3.8'
+services:
+  spark-notebook:
+    # Imagem popular que já vem com PySpark e JupyterLab
+    image: jupyter/pyspark-notebook:latest
+    container_name: pyspark_jupyter
+    ports:
+      # Mapeia a porta do Jupyter no contêiner para a porta do seu computador
+      - "8888:8888"
+    volumes:
+      # Mapeia a pasta atual (onde estão seus dados CSV) para /home/jovyan/work no contêiner
+      - ./data:/home/jovyan/work/data
+    environment:
+      # Permite acesso ao Jupyter sem precisar de token
+      - JUPYTER_TOKEN=Jesus
